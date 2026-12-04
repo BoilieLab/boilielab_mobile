@@ -24,12 +24,15 @@ jobs:
 
       - name: Get dependencies
         run: flutter pub get
+        working-directory: .
 
       - name: Build APK (Release)
         run: flutter build apk --release --no-tree-shake-icons
+        working-directory: .
 
       - name: Build Web (Release)
         run: flutter build web --release --no-tree-shake-icons
+        working-directory: .
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
