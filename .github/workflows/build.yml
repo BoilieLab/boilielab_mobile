@@ -25,10 +25,17 @@ jobs:
       - name: Find project root
         id: find_root
         run: |
-          # Trouver le dossier contenant pubspec.yaml
-          PROJECT_DIR=$(find . -name "pubspec.yaml" -type f | head -1 | xargs dirname)
-          echo "project_dir=$PROJECT_DIR" >> $GITHUB_OUTPUT
-          echo "Found pubspec.yaml in: $PROJECT_DIR"
+          # Chercher pubspec.yaml depuis la racine du workspace GitHub
+          PROJECT_DIR=$(find "${GITHUB_WORKSPACE}" -name "pubspec.yaml" -type f 2>/dev/null | head -1 | xargs dirname)
+          if [ -z "$PROJECT_DIR" ]; then
+            echo "ERROR: pubspec.yaml not found in ${GITHUB_WORKSPACE}" >&2
+            find "${GITHUB_WORKSPACE}" -type f -name "pubspec.yaml" 2>/dev/null | head -20
+            exit 1
+          fi
+          # Chemin relatif à GITHUB_WORKSPACE pour working-directory
+          REL_PATH="${PROJECT_DIR#${GITHUB_WORKSPACE}/}"
+          echo "project_dir=$REL_PATH" >> $GITHUB_OUTPUT
+          echo "Found pubspec.yaml in: $REL_PATH"
 
       - name: Get dependencies
         run: flutter pub get
