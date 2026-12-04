@@ -15,13 +15,8 @@ jobs:
     timeout-minutes: 20
 
     steps:
-      - name: Clone repository (full)
-        run: |
-          cd "${GITHUB_WORKSPACE}"
-          echo "Cloning into $(pwd)..."
-          git clone --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/BoilieLab/boilielab_mobile.git" . 2>&1
-          echo "Clone exit code: $?"
-          ls -la
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -33,22 +28,22 @@ jobs:
       - name: Find project root
         id: find_root
         run: |
-          # Lister l'arborescence pour debug
-          echo "=== GITHUB_WORKSPACE contents ==="
-          ls -la "${GITHUB_WORKSPACE}"
+          # Le code est dans le parent de GITHUB_WORKSPACE (structure: .../boilielab_mobile/boilielab_mobile/)
+          REPO_ROOT="${GITHUB_WORKSPACE%/*}"
+          echo "=== REPO_ROOT contents ==="
+          ls -la "${REPO_ROOT}"
           echo "=== Recursive find for pubspec.yaml ==="
-          find "${GITHUB_WORKSPACE}" -type f -name "pubspec.yaml" 2>/dev/null
+          find "${REPO_ROOT}" -type f -name "pubspec.yaml" 2>/dev/null
 
-          # Chercher pubspec.yaml récursivement
-          PROJECT_DIR=$(find "${GITHUB_WORKSPACE}" -type f -name "pubspec.yaml" 2>/dev/null | head -1 | xargs -r dirname)
+          # Chercher pubspec.yaml dans le repo root
+          PROJECT_DIR=$(find "${REPO_ROOT}" -type f -name "pubspec.yaml" 2>/dev/null | head -1 | xargs -r dirname)
           if [ -z "$PROJECT_DIR" ]; then
-            echo "ERROR: pubspec.yaml not found anywhere in ${GITHUB_WORKSPACE}" >&2
+            echo "ERROR: pubspec.yaml not found anywhere in ${REPO_ROOT}" >&2
             exit 1
           fi
-          # Chemin relatif à GITHUB_WORKSPACE pour working-directory
-          REL_PATH="${PROJECT_DIR#${GITHUB_WORKSPACE}/}"
-          echo "project_dir=$REL_PATH" >> $GITHUB_OUTPUT
-          echo "Found pubspec.yaml in: $REL_PATH"
+          # Chemin absolu du projet pour les étapes suivantes
+          echo "project_dir=$PROJECT_DIR" >> $GITHUB_OUTPUT
+          echo "Found pubspec.yaml in: $PROJECT_DIR"
 
       - name: Get dependencies
         run: flutter pub get
