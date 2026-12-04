@@ -25,11 +25,16 @@ jobs:
       - name: Find project root
         id: find_root
         run: |
-          # Chercher pubspec.yaml depuis la racine du workspace GitHub
-          PROJECT_DIR=$(find "${GITHUB_WORKSPACE}" -name "pubspec.yaml" -type f 2>/dev/null | head -1 | xargs dirname)
+          # Lister l'arborescence pour debug
+          echo "=== GITHUB_WORKSPACE contents ==="
+          ls -la "${GITHUB_WORKSPACE}"
+          echo "=== Recursive find for pubspec.yaml ==="
+          find "${GITHUB_WORKSPACE}" -type f -name "pubspec.yaml" 2>/dev/null
+
+          # Chercher pubspec.yaml récursivement
+          PROJECT_DIR=$(find "${GITHUB_WORKSPACE}" -type f -name "pubspec.yaml" 2>/dev/null | head -1 | xargs -r dirname)
           if [ -z "$PROJECT_DIR" ]; then
-            echo "ERROR: pubspec.yaml not found in ${GITHUB_WORKSPACE}" >&2
-            find "${GITHUB_WORKSPACE}" -type f -name "pubspec.yaml" 2>/dev/null | head -20
+            echo "ERROR: pubspec.yaml not found anywhere in ${GITHUB_WORKSPACE}" >&2
             exit 1
           fi
           # Chemin relatif à GITHUB_WORKSPACE pour working-directory
