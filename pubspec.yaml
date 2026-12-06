@@ -34,7 +34,7 @@ dependencies:
   # Permissions
   permission_handler: ^11.3.1
   # Connectivity
-  connectivity_plus: ^6.0.5
+  connectivity_plus: ^7.0.0
   # Image Picker
   image_picker: ^1.1.2
 
