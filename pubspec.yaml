@@ -1,0 +1,73 @@
+name: boilielab_mobile
+description: "BoilieLab - Application mobile pour la gestion de recettes de bouillettes (pêche à la carpe)"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # State Management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+  # Network
+  dio: ^5.4.3+1
+  # Serialization
+  freezed_annotation: ^2.4.4
+  json_annotation: ^4.9.0
+  # Secure Storage
+  flutter_secure_storage: ^9.2.2
+  # Local Storage (web-compatible)
+  shared_preferences: ^2.2.2
+  path: ^1.9.0
+  path_provider: ^2.1.3
+  # Utils
+  intl: ^0.19.0
+  uuid: ^4.4.0
+  equatable: ^2.0.5
+  # UI
+  flutter_slidable: ^3.1.1
+  pull_to_refresh: ^2.0.0
+  cached_network_image: ^3.3.1
+  # Permissions
+  permission_handler: ^11.3.1
+  # Connectivity
+  connectivity_plus: ^6.0.5
+  # Image Picker
+  image_picker: ^1.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  # Code Generation
+  riverpod_generator: ^2.4.0
+  build_runner: ^2.4.9
+  custom_lint: ^0.6.4
+  riverpod_lint: ^2.3.10
+  freezed: ^2.5.2
+  json_serializable: ^6.8.0
+  # App Icons
+  flutter_launcher_icons: ^0.13.1
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/images/icon-BoilieLab.png"
+  min_sdk_android: 21
+  web:
+    generate: true
+    image_path: "assets/images/icon-BoilieLab.png"
+  windows:
+    generate: true
+    image_path: "assets/images/icon-BoilieLab.png"
+  macos:
+    generate: true
+    image_path: "assets/images/icon-BoilieLab.png"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
