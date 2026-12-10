@@ -1,4 +1,4 @@
-package com.example.boilielab_mobile
+﻿package com.example.boilielab_mobile
 
 import io.flutter.embedding.android.FlutterActivity
 
