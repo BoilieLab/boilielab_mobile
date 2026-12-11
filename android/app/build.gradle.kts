@@ -1,10 +1,11 @@
-plugins {
+﻿plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
 
 android {
+    flutterEmbedding = 2
     namespace = "com.example.boilielab_mobile"
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
