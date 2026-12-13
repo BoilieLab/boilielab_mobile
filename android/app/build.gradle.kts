@@ -4,7 +4,7 @@
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-android {\n    flutterEmbedding = 2
+android {\n    flutterEmbedding = 2\n    flutterEmbedding = 2
     namespace = "com.example.boilielab_mobile"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
@@ -44,7 +44,8 @@ kotlin {
     }
 }
 
-flutter {\n    flutterEmbedding = 2
+flutter {\n    flutterEmbedding = 2\n    flutterEmbedding = 2
     source = "../.."
 }
+
 
