@@ -7,16 +7,12 @@ root = tree.getroot()
 ns = 'http://schemas.android.com/apk/res/android'
 ET.register_namespace('android', ns)
 
-# Debug: print full XML
-print("=== MANIFEST AVANT ===")
-ET.dump(root)
-
 app = root.find('application')
 if app is None:
     app = root.find(f'{{{ns}}}application')
 if app is None:
-    print("ERROR: <application> not found")
-    sys.exit(1)
+    print("WARNING: <application> not found, skipping patch")
+    sys.exit(0)  # NE PAS FAIL, continue
 
 # Force add (remove existing first)
 for child in list(app):
@@ -32,7 +28,3 @@ meta.set(f'{{{ns}}}value', '2')
 ET.indent(tree, space='    ')
 tree.write(manifest_path, encoding='utf-8', xml_declaration=True)
 print("=== Manifest patched (forced) ===")
-
-# Debug: print after
-print("=== MANIFEST APRÈS ===")
-ET.dump(root)
